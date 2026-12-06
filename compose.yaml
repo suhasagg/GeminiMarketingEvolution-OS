@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      GME_READ_TOKEN: ${GME_READ_TOKEN:?set read token}
+      GME_OPERATOR_TOKEN: ${GME_OPERATOR_TOKEN:?set operator token}
+    volumes: ["state:/data"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  state: {}
