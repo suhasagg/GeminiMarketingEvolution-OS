@@ -27,6 +27,10 @@ The independent project uses publicly documented Google APIs rather than proprie
 - [Animated graphics](#animated-graphics)
 - [Roadmap](#roadmap)
 
+## v0.2 advanced engineering extension
+
+The final capability table describes the current extension; the initial table below describes v0.1 scope.
+
 ## Capabilities
 
 | Area | Implemented scope | Validation boundary |
@@ -276,3 +280,74 @@ python -m gme.distributed --workers 4 --confirm-private-cluster
 ![Animated temporal research](docs/animations/temporal.svg)
 
 These modules extend the initial roadmap but do not imply real campaign activation, calibrated causal effects, production-scale validation or unrestricted AI self-improvement. The temporal and team simulators are separate analysis/research paths; the original release gate still uses the one-period aggregate twin.
+
+
+## v0.2 advanced Google integrations and intelligence
+
+| Capability | Current implementation | Validation boundary |
+|---|---|---|
+| DV360, SA360, CM360, Merchant | Fixed read-only metadata reporting endpoints | Real credentials not tested |
+| Meridian MMM | Validated aggregate panel, native fitting, serialized model, R-hat and reviewed optimizer | No real fit executed |
+| Meridian GeoX | Native heavy-up design export and post-test analysis | SDK and real experiment results unverified |
+| Multimodal creative intelligence | Gemini image/video rubric with explicit upload approval | Live calls and human validation pending |
+| Deep cooperative RL | Two PyTorch networks, temporal shared reward and independent frozen holdout | Training and holdout not executed here |
+| Model/harness comparison | Bounded Gemini model and proposal-count search | Live models not evaluated |
+| A2A | Native ADK to_a2a factory | Protocol/client interoperability unverified |
+| Tenant separation | Distinct credentials and SQLite files | Shared process, no enterprise certification |
+| Real-world incrementality | Authorized aggregate paired analysis and native GeoX workflows | No real dataset supplied |
+| Load benchmark | Local HTTP throughput, latency and error measurement | Production scale not measured |
+| Autonomous recursive self-improvement | Bounded offline policy evolution, neural policy training and harness comparisons | No autonomous source, evaluator, privilege or weight rewriting by an agent |
+
+![Native Google integrations](docs/graphics/native.svg)
+
+![Animated Native Google integrations](docs/animations/native.svg)
+
+![Meridian and GeoX pipeline](docs/graphics/mmm-pipeline.svg)
+
+![Animated Meridian and GeoX pipeline](docs/animations/mmm-pipeline.svg)
+
+![Deep cooperative learning](docs/graphics/deep-team.svg)
+
+![Animated Deep cooperative learning](docs/animations/deep-team.svg)
+
+![Model and harness comparison](docs/graphics/harness.svg)
+
+![Animated Model and harness comparison](docs/animations/harness.svg)
+
+![Tenant-bound serving](docs/graphics/tenants.svg)
+
+![Animated Tenant-bound serving](docs/animations/tenants.svg)
+
+### Advanced installation and execution
+
+```bash
+pip install -e '.[google,api,dev]'
+# Prefer separate environments for heavy dependencies.
+pip install -e '.[mmm,geox]'
+pip install -e '.[deep]'
+pip install -e '.[adk,a2a]'
+
+python -m gme.google_extended dv360 --confirm-authorized-read
+python -m gme.google_extended sa360 --confirm-authorized-read
+python -m gme.google_extended cm360 --confirm-authorized-read
+python -m gme.google_extended merchant --confirm-authorized-read
+python -m gme.mmm_pipeline panel.csv reports/mmm --confirm-authorized-aggregates
+python -m gme.geox design daily.csv --budget-pct 0.5 --out reports/design --confirm-authorized-aggregates
+python -m gme.geox analyze full.csv reports/design/candidate-1.json --start 2026-09-01 --end 2026-09-28 --confirm-authorized-aggregates
+python -m gme.multimodal creative.png "Approved creative brief" --confirm-authorized-upload
+python -m gme.deep_learning --episodes 500 --horizon 8
+python -m gme.harness --models MODEL_A MODEL_B --confirm-network
+uvicorn gme.a2a_server:create_app --factory --host 127.0.0.1 --port 8090
+uvicorn gme.tenants:create_tenant_app --factory --workers 1
+python bench/http_load.py --requests 1000 --workers 16
+```
+
+**MMM aggregate schema**: geo,time,revenue,population,control,search_media,search_spend,youtube_media,youtube_spend,display_media,display_spend,shopping_media,shopping_spend. Require stable population, weekly cadence and a balanced panel. The CLI saves diagnostics and model but deliberately does not automatically optimize. Use optimize_reviewed only after independent fit review.
+
+**GeoX aggregate schema**: date,location,conversions,spend. The example dates are illustrative; use actual prespecified experiment dates. Budget-pct 0.5 represents a 50% increase constraint. Do not run or change an advertising campaign from this platform.
+
+**Credentials**: GME_DV360_TOKEN / GME_DV360_ADVERTISER; GME_SA360_TOKEN / GME_SA360_CUSTOMER (optional GME_SA360_LOGIN); GME_CM360_TOKEN / GME_CM360_PROFILE; GME_MERCHANT_TOKEN. Use scoped access tokens from authorized accounts. Gemini uses the documented SDK credential configuration and GME_GEMINI_MODEL / GME_EMBED_MODEL. The optional Gemini smoke workflow is manually triggered and uses repository secrets/variables. It can incur model charges.
+
+**Tenancy**: GME_TENANT_ROOT points to private state; GME_TENANTS_JSON is a secret object keyed by tenant slugs, with distinct reader and operator credentials of 32+ ASCII characters each. Routes are /tenants/{slug}/v1/active and other mounted routes. Shared runtime identity remains a trust boundary.
+
+See [advanced system design and integration runbook](docs/ENTERPRISE.md) for failure modes, statistical assumptions, integration references and deployment limitations. No real credentialed calls, causal outcomes, trained model convergence, enterprise security certification or production-scale performance are claimed. Unrestricted recursive self-improvement is not implemented.

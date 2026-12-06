@@ -1,0 +1,21 @@
+name: Optional Gemini smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GME_GEMINI_MODEL: ${{ vars.GME_GEMINI_MODEL }}
+      GME_EMBED_MODEL: ${{ vars.GME_EMBED_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[google]"
+      - run: python -m gme.cli --db /tmp/live.db experiment --n 24 --gemini
+      - run: python -c "from gme.gemini import Gemini; v=Gemini().embed(['synthetic campaign evidence']); assert len(v)==1"
