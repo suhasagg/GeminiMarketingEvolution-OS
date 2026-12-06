@@ -7,7 +7,7 @@ def funnel():
     prop=numeric(os.environ["GME_GA4_PROPERTY"])
     body={"dateRanges":[{"startDate":"30daysAgo","endDate":"yesterday"}],
         "funnel":{"isOpenFunnel":False,"steps":[{"name":e,"filterExpression":{"funnelEventFilter":{"eventName":e}}} for e in EVENTS]},
-        "limit":50}
+        "limit":"50"}
     result=_read("https://analyticsdata.googleapis.com/v1alpha/properties/"+prop+":runFunnelReport",os.environ["GME_GA4_TOKEN"],body)
     table=result.get("funnelTable",{})
     return {"scope":"aggregate closed funnel","dimensions":[x.get("name") for x in table.get("dimensionHeaders",[])],

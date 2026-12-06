@@ -27,6 +27,10 @@ The independent project uses publicly documented Google APIs rather than proprie
 - [Animated graphics](#animated-graphics)
 - [Roadmap](#roadmap)
 
+## v0.3 expanded Google ecosystem integrations
+
+See the final v0.3 integration matrix and runbook for the latest scope. Earlier sections describe historical releases.
+
 ## v0.2 advanced engineering extension
 
 The final capability table describes the current extension; the initial table below describes v0.1 scope.
@@ -351,3 +355,81 @@ python bench/http_load.py --requests 1000 --workers 16
 **Tenancy**: GME_TENANT_ROOT points to private state; GME_TENANTS_JSON is a secret object keyed by tenant slugs, with distinct reader and operator credentials of 32+ ASCII characters each. Routes are /tenants/{slug}/v1/active and other mounted routes. Shared runtime identity remains a trust boundary.
 
 See [advanced system design and integration runbook](docs/ENTERPRISE.md) for failure modes, statistical assumptions, integration references and deployment limitations. No real credentialed calls, causal outcomes, trained model convergence, enterprise security certification or production-scale performance are claimed. Unrestricted recursive self-improvement is not implemented.
+
+
+## v0.3 — Google ecosystem integration matrix
+
+![Google integration architecture](docs/graphics/integrations-v3.svg)
+
+| Google technology | Implemented integration | Boundary |
+|---|---|---|
+| Gemini | Typed marketing planning, policy proposal, embeddings, rubric evaluation | Live model calls unverified |
+| AlphaEvolve | Inspired typed allocation algorithm discovery, population evolution, independent gate | No proprietary AlphaEvolve access or arbitrary code evolution |
+| Google Ads API | Test-account status operations, paused Search campaign and budget creation, validate-only | No production activation or full campaign lifecycle |
+| GA4 | Native aggregate five-step commerce funnel | Preview API, no individual tracking |
+| Meridian and GeoX | Native model fit, reviewed optimizer, native design and analysis | SDK execution, data and results unverified |
+| BigQuery | Daily aggregate warehouse query, fixed schema, date and cost caps | No deployed ETL pipeline or scale verification |
+| Vertex AI | CustomJob training, synthetic held-out evaluation, artifact digest and model registry | No job executed, no endpoint deployed |
+| Veo | GA Cloud video generation and bounded rubric refinement | Live call unverified, no ad publication |
+| Nano Banana | Gemini Interactions image generation and bounded rubric refinement | Live call unverified |
+| Merchant Center | Product list and lexical commerce recommendations | First 50 products only; live access unverified |
+| Universal Commerce Protocol | Versioned profile discovery and approved sandbox cart handoff | No native payment, checkout completion or onboarding certification |
+| Google ADK | Sequential specialist budget, measurement, creative and synthesis agents | Full live runtime unverified |
+| MCP | Five local read-only marketing tools | Interoperability unverified |
+
+### Architecture gallery
+
+![Google integration architecture](docs/graphics/integrations-v3.svg)
+
+![Animated Google integration architecture](docs/animations/integrations-v3.svg)
+
+![Creative evolution workflow](docs/graphics/creative-evolution.svg)
+
+![Animated Creative evolution workflow](docs/animations/creative-evolution.svg)
+
+![Agentic commerce handoff](docs/graphics/commerce-ucp.svg)
+
+![Animated Agentic commerce handoff](docs/animations/commerce-ucp.svg)
+
+![Vertex training and evaluation](docs/graphics/vertex-training.svg)
+
+![Animated Vertex training and evaluation](docs/animations/vertex-training.svg)
+
+![Test-account campaign execution](docs/graphics/ads-test.svg)
+
+![Animated Test-account campaign execution](docs/animations/ads-test.svg)
+
+![Typed algorithm discovery](docs/graphics/algorithm.svg)
+
+![Animated Typed algorithm discovery](docs/animations/algorithm.svg)
+
+### Execution and credentials
+
+```bash
+pip install -e '.[google,api,adk,mcp]'
+pip install -e '.[vertex]'
+python -m gme.algorithm_discovery --generations 4
+python -m gme.marketing_planner --confirm-network
+# Test accounts only; default invocation returns exact approval plan.
+python -m gme.ads_execution CAMPAIGN_ID PAUSED
+python -m gme.ads_execution CAMPAIGN_ID PAUSED --validate
+python -m gme.ads_execution CAMPAIGN_ID PAUSED --apply-test --approval PLAN_DIGEST
+python -m gme.ads_create GME-test-demo 1000000
+python -m gme.ads_create GME-test-demo 1000000 --validate --approval PLAN_DIGEST
+python -m gme.ads_create GME-test-demo 1000000 --apply-test --approval PLAN_DIGEST
+python -m gme.journey_intelligence funnel --confirm-authorized-read
+python -m gme.journey_intelligence warehouse --days 30 --confirm-authorized-read
+python -m gme.commerce --query "running shoe" --confirm-authorized-read
+python -m gme.ucp items.json --idempotency-key UUID --confirm-sandbox-transfer
+python -m gme.creative_generation image "Original approved product brief" reports/image --rounds 2 --confirm-authorized-generation
+python -m gme.creative_generation video "Original approved product brief" reports/video --rounds 2 --confirm-authorized-generation
+python -m gme.vertex_training --output reports/local-training
+# Build and publish Dockerfile.vertex to your authorized registry; pin its digest.
+python -m gme.vertex train gs://YOUR_BUCKET/UNIQUE_PREFIX --confirm-cloud-cost
+python -m gme.vertex register gs://YOUR_BUCKET/UNIQUE_PREFIX --approval REVIEWED_REPORT_DIGEST
+python -m gme.mcp_server
+```
+
+Environment: GME_GA4_TOKEN and GME_GA4_PROPERTY; GME_BQ_DAILY_TABLE; GME_MERCHANT_ACCOUNT and GME_MERCHANT_TOKEN; GME_UCP_MERCHANT_ORIGIN, GME_UCP_CART_ENDPOINT, GME_UCP_SANDBOX_TOKEN; GME_GCP_PROJECT, GME_GCP_REGION, GME_VERTEX_STAGING, GME_VERTEX_SERVICE_ACCOUNT, GME_TRAIN_IMAGE, GME_VERTEX_SERVING_IMAGE. Use least-privilege separate scopes. For Nano Banana select GME_IMAGE_MODEL (default gemini-nano-banana-2.1) with SDK API key; Veo uses authorized Cloud ADC, GME_VEO_MODEL (default veo-3.1-generate-001) and GME_VEO_GCS_PREFIX. The old Veo 3.1 Gemini Developer API preview was retired October 22, 2026. Use the GA Cloud path. Model and API availability depend on account and region.
+
+See [complete integration architecture, approval model and runbook](docs/INTEGRATIONS.md) for data contracts, failure handling, security and limitations. All prior architecture graphics remain in the README. The v0.3 scope supersedes earlier statements about read-only Ads support, ADK single-agent factory and absent media/commerce adapters. The explicit test-only CLIs are not exposed to agents. No live SDK calls, purchases, ads, training jobs or generated videos were executed here. Green CI and full production readiness are not established.

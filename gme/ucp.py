@@ -1,4 +1,4 @@
-"""UCP 2026-04-08 sandbox cart client and local conformance fixture.
+"""UCP 2026-04-08 sandbox cart client.
 
 Never completes checkout, transmits payment credentials, or creates an order.
 The merchant origin is trusted operator configuration, never model output.
@@ -9,9 +9,9 @@ from urllib.request import Request,build_opener,HTTPRedirectHandler
 VERSION="2026-04-08";CAP="dev.ucp.shopping.cart"
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
-def origin(url):
+def origin(url,allow_query=False):
     x=urlsplit(url)
-    if x.scheme!="https" or not x.hostname or x.username or x.password or x.port not in (None,443) or x.query or x.fragment:raise ValueError("HTTPS origin required")
+    if x.scheme!="https" or not x.hostname or x.username or x.password or x.port not in (None,443) or (x.query and not allow_query) or x.fragment:raise ValueError("HTTPS origin required")
     return (x.scheme,x.hostname,x.port or 443)
 def items(raw):
     if not isinstance(raw,list) or not 1<=len(raw)<=20:raise ValueError("cart item bounds")
@@ -51,7 +51,7 @@ def transfer(merchant,raw,key,*,confirmed=False):
     result=_call(endpoint+"/carts",body,{"Authorization":"Bearer "+os.environ["GME_UCP_SANDBOX_TOKEN"],
         "Idempotency-Key":key,"Request-Id":str(uuid.uuid4()),"Payment-Environment":"sandbox"})
     url=result["continue_url"]
-    if origin(url)!=origin(merchant):raise ValueError("unapproved continuation origin")
+    if origin(url,allow_query=True)!=origin(merchant):raise ValueError("unapproved continuation origin")
     if not any(v.get("version")==VERSION for v in result.get("ucp",{}).get("capabilities",{}).get(CAP,[])):raise ValueError("incompatible response")
     return {"sandbox":True,"cart_id":str(result["id"])[:240],"continue_url":url,
         "currency":result.get("currency"),"totals":result.get("totals",[]),"order_placed":False,"payment_submitted":False}
