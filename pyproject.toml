@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "gemini-marketing-evolution"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11"
 dependencies = []
 [project.optional-dependencies]
@@ -14,6 +14,9 @@ adk = ["google-adk>=1"]
 mcp = ["mcp>=1.12,<2"]
 mmm = ["google-meridian>=1,<3"]
 distributed = ["ray>=2.40,<3"]
+geox = ["meridian-geox>=1,<2"]
+deep = ["torch>=2.5,<3"]
+a2a = ["google-adk[a2a]>=1"]
 [project.scripts]
 gme = "gme.cli:main"
 [tool.setuptools.packages.find]
