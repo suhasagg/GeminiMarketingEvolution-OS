@@ -1,0 +1,3 @@
+# Security
+
+This independent reference uses synthetic aggregate data by default. No live campaign activation, customer profiles, personal attributes, bidding mutations or credentials are included. Keep read credentials limited to authorized test/sandbox accounts and aggregate datasets. Use separate reader/operator secrets, HTTPS ingress, rate limits, private network, backups, encrypted storage, and per-deployment access controls. Static bearer roles do not provide enterprise SSO or multi-tenant isolation. Never share Ads config or ADC credentials in issues. The audit hash chain is not a cryptographic signature. Report suspected issues privately to the maintainer.
