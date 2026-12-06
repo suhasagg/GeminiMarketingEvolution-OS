@@ -3,7 +3,19 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  test:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m compileall -q gme tests bench
+      - run: python -m gme.cli --db /tmp/gme.db experiment --n 24
+      - run: python -m gme.causal
+      - run: python -m gme.temporal --db /tmp/gme.db --n 12 --weeks 2
+      - run: python -c "import pathlib,xml.etree.ElementTree as E; [E.parse(p) for p in pathlib.Path('docs').rglob('*.svg')]"
+  tests:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -14,8 +26,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m compileall -q gme tests bench
       - run: python -m pip install -e ".[dev]"
       - run: python -m pytest -q
-      - run: python -m gme.cli --db /tmp/gme.db experiment --n 24
-      - run: python -c "import pathlib,xml.etree.ElementTree as E; [E.parse(p) for p in pathlib.Path('docs').rglob('*.svg')]"

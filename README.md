@@ -251,3 +251,28 @@ These original SVG diagrams use local vector shapes and declarative SMIL animati
 - Extend campaign twin to temporal dynamics, cooperative learning and multimodal asset evaluation.
 
 This release is a production-oriented, independently scoped reference implementation, not a production-proven Google marketing platform.
+
+
+## Advanced campaign research extension
+
+![Temporal campaign research](docs/graphics/temporal.svg)
+
+The multi-period synthetic twin models up to 52 weeks with bounded carryover, diminishing returns and seasonal demand. It fixes aggregate spend each week and reports per-channel incremental outcomes. This is an authored simulator, not a fitted MMM.
+
+A cooperative learning module uses two independent tabular bandit agents for feasible allocation and creative selection. They share synthetic net value as reward, and the resulting policy is evaluated on a separate synthetic holdout. This is one-step reinforcement learning, not deep temporal MARL.
+
+The optional Ray runner evaluates the bounded catalog in explicit task waves on an authorized private cluster. Multi-host performance is not validated. A static HTML evidence dashboard renders actual local studies and synthetic time series. The load harness measures local CPU evaluation throughput and p50/p95/p99 latency with Python allocation peak; it does not measure production service throughput.
+
+```bash
+python -m gme.temporal --db demo.db --weeks 12 --n 24
+python -m gme.learning --episodes 2000
+python -m gme.dashboard --db demo.db --out dashboard.html
+python bench/scale.py --n 500 --requests 100 --workers 4
+pip install -e '.[distributed]'
+# Requires an already provisioned, authorized Ray cluster.
+python -m gme.distributed --workers 4 --confirm-private-cluster
+```
+
+![Animated temporal research](docs/animations/temporal.svg)
+
+These modules extend the initial roadmap but do not imply real campaign activation, calibrated causal effects, production-scale validation or unrestricted AI self-improvement. The temporal and team simulators are separate analysis/research paths; the original release gate still uses the one-period aggregate twin.
